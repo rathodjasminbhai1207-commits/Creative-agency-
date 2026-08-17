@@ -1,0 +1,2433 @@
+/* =========================================================
+   NOVA — PREMIUM EDITORIAL STUDIO
+   STEP 2 — STYLE.CSS
+========================================================= */
+
+
+/* =========================================================
+   01. ROOT
+========================================================= */
+
+:root {
+    --bg: #f2f0ea;
+    --paper: #e8e5dc;
+    --ink: #111111;
+    --muted: #74736d;
+    --line: rgba(17, 17, 17, 0.16);
+
+    --purple: #6c43ff;
+    --lime: #d8ff00;
+    --orange: #ff6a3d;
+
+    --white: #ffffff;
+
+    --container: 1320px;
+
+    --ease:
+        cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+
+/* =========================================================
+   02. RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--ink);
+
+    font-family: "Inter", sans-serif;
+
+    overflow-x: hidden;
+
+    cursor: none;
+}
+
+body.menu-open {
+    overflow: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    color: inherit;
+    font: inherit;
+}
+
+::selection {
+    background: var(--ink);
+    color: var(--lime);
+}
+
+
+/* =========================================================
+   03. GLOBAL
+========================================================= */
+
+.section-container {
+    width: min(
+        var(--container),
+        calc(100% - 70px)
+    );
+
+    margin: 0 auto;
+}
+
+.section-number {
+    display: block;
+
+    font-family: "DM Mono", monospace;
+
+    font-size: 10px;
+
+    letter-spacing: 0.13em;
+
+    color: var(--muted);
+}
+
+
+/* =========================================================
+   04. GRAIN
+========================================================= */
+
+.page-grain {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 9998;
+
+    pointer-events: none;
+
+    opacity: 0.035;
+
+    background-image:
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+
+    mix-blend-mode: multiply;
+}
+
+
+/* =========================================================
+   05. CUSTOM CURSOR
+========================================================= */
+
+.cursor-dot {
+    position: fixed;
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: var(--ink);
+
+    pointer-events: none;
+
+    z-index: 10001;
+
+    transform:
+        translate(-50%, -50%);
+
+    transition:
+        transform 0.1s ease;
+}
+
+.cursor-ring {
+    position: fixed;
+
+    width: 38px;
+    height: 38px;
+
+    border: 1px solid var(--ink);
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    z-index: 10000;
+
+    transform:
+        translate(-50%, -50%);
+
+    transition:
+        width 0.3s var(--ease),
+        height 0.3s var(--ease),
+        background 0.3s ease,
+        border 0.3s ease;
+}
+
+.cursor-ring.hover {
+    width: 70px;
+    height: 70px;
+
+    background: var(--lime);
+
+    border-color: var(--lime);
+
+    mix-blend-mode: difference;
+}
+
+
+/* =========================================================
+   06. HEADER
+========================================================= */
+
+.site-header {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    z-index: 9000;
+
+    mix-blend-mode: normal;
+}
+
+.header-inner {
+    width: min(
+        var(--container),
+        calc(100% - 70px)
+    );
+
+    height: 90px;
+
+    margin: auto;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+}
+
+
+/* =========================================================
+   BRAND
+========================================================= */
+
+.brand {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-weight: 600;
+
+    letter-spacing: -0.06em;
+}
+
+.brand-symbol {
+    display: grid;
+
+    place-items: center;
+
+    width: 34px;
+    height: 34px;
+
+    border: 1px solid var(--ink);
+
+    border-radius: 50%;
+
+    font-size: 13px;
+
+    transition:
+        transform 0.6s var(--ease);
+}
+
+.brand:hover .brand-symbol {
+    transform: rotate(180deg);
+}
+
+.brand-name {
+    font-size: 19px;
+}
+
+
+/* =========================================================
+   HEADER STATUS
+========================================================= */
+
+.header-status {
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    font-family: "DM Mono", monospace;
+
+    font-size: 9px;
+
+    letter-spacing: 0.08em;
+}
+
+.status-line {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: var(--lime);
+
+    border: 1px solid var(--ink);
+
+    box-shadow:
+        0 0 0 4px
+        rgba(216, 255, 0, 0.2);
+}
+
+
+/* =========================================================
+   MENU BUTTON
+========================================================= */
+
+.menu-toggle {
+    position: relative;
+
+    width: 48px;
+    height: 48px;
+
+    border: 1px solid var(--ink);
+
+    border-radius: 50%;
+
+    background: transparent;
+
+    cursor: none;
+
+    transition:
+        background 0.4s var(--ease),
+        color 0.4s var(--ease);
+}
+
+.menu-toggle:hover {
+    background: var(--ink);
+
+    color: var(--white);
+}
+
+.menu-toggle span {
+    position: absolute;
+
+    left: 50%;
+
+    width: 17px;
+    height: 1px;
+
+    background: currentColor;
+
+    transform:
+        translateX(-50%);
+}
+
+.menu-toggle span:first-child {
+    top: 21px;
+}
+
+.menu-toggle span:last-child {
+    top: 27px;
+}
+
+
+/* =========================================================
+   FULLSCREEN MENU
+========================================================= */
+
+.fullscreen-menu {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 8999;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    padding:
+        120px
+        6vw
+        35px;
+
+    background: var(--ink);
+
+    color: var(--white);
+
+    clip-path:
+        inset(0 0 100% 0);
+
+    transition:
+        clip-path 0.8s var(--ease);
+}
+
+.fullscreen-menu.active {
+    clip-path:
+        inset(0 0 0 0);
+}
+
+.menu-top {
+    display: flex;
+
+    justify-content: space-between;
+
+    font-family: "DM Mono", monospace;
+
+    font-size: 10px;
+
+    color: #777;
+}
+
+.menu-close {
+    border: 0;
+
+    background: transparent;
+
+    color: var(--white);
+
+    cursor: none;
+}
+
+.menu-links {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+}
+
+.menu-links a {
+    display: flex;
+
+    align-items: baseline;
+
+    gap: 25px;
+
+    width: fit-content;
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: clamp(
+        50px,
+        8vw,
+        120px
+    );
+
+    line-height: 0.88;
+
+    letter-spacing: -0.08em;
+
+    transition:
+        color 0.3s ease,
+        transform 0.5s var(--ease);
+}
+
+.menu-links a span {
+    font-family: "DM Mono", monospace;
+
+    font-size: 10px;
+
+    color: #555;
+
+    letter-spacing: 0;
+}
+
+.menu-links a:hover {
+    color: var(--lime);
+
+    transform:
+        translateX(20px);
+}
+
+.menu-footer {
+    display: flex;
+
+    justify-content: space-between;
+
+    font-family: "DM Mono", monospace;
+
+    font-size: 9px;
+
+    color: #777;
+
+    letter-spacing: 0.08em;
+}
+
+
+/* =========================================================
+   07. HERO
+========================================================= */
+
+.hero {
+    position: relative;
+
+    min-height: 100vh;
+
+    padding:
+        150px 0 70px;
+
+    overflow: hidden;
+}
+
+.hero-inner {
+    position: relative;
+
+    width: min(
+        var(--container),
+        calc(100% - 70px)
+    );
+
+    min-height:
+        calc(100vh - 220px);
+
+    margin: auto;
+}
+
+
+/* =========================================================
+   HERO META
+========================================================= */
+
+.hero-meta {
+    display: flex;
+
+    justify-content: space-between;
+
+    font-family: "DM Mono", monospace;
+
+    font-size: 9px;
+
+    color: var(--muted);
+
+    letter-spacing: 0.11em;
+}
+
+
+/* =========================================================
+   HERO TITLE
+========================================================= */
+
+.hero-title {
+    position: relative;
+
+    z-index: 4;
+
+    margin-top: 70px;
+}
+
+.title-line {
+    display: flex;
+
+    align-items: baseline;
+
+    gap: 25px;
+
+    height: auto;
+}
+
+.title-offset {
+    margin-left: 11vw;
+}
+
+.title-small {
+    font-family: "DM Mono", monospace;
+
+    font-size: 10px;
+
+    color: var(--muted);
+
+    letter-spacing: 0.1em;
+}
+
+.title-main {
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: clamp(
+        85px,
+        13.3vw,
+        195px
+    );
+
+    font-weight: 500;
+
+    line-height: 0.77;
+
+    letter-spacing: -0.095em;
+}
+
+.outline-text {
+    color: transparent;
+
+    -webkit-text-stroke:
+        1.5px var(--ink);
+}
+
+.title-dot {
+    color: var(--purple);
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size:
+        clamp(100px, 15vw, 220px);
+
+    line-height: 0.5;
+}
+
+
+/* =========================================================
+   HERO BOTTOM
+========================================================= */
+
+.hero-bottom {
+    position: absolute;
+
+    left: 0;
+    right: 0;
+
+    bottom: 5px;
+
+    z-index: 6;
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr 1fr;
+
+    align-items: end;
+}
+
+.hero-description {
+    display: flex;
+
+    gap: 17px;
+
+    max-width: 260px;
+}
+
+.vertical-line {
+    width: 1px;
+
+    flex: 0 0 1px;
+
+    background: var(--ink);
+
+    opacity: 0.3;
+}
+
+.hero-description p {
+    font-size: 11px;
+
+    line-height: 1.7;
+
+    color: var(--muted);
+}
+
+.scroll-indicator {
+    justify-self: center;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 13px;
+
+    font-family: "DM Mono", monospace;
+
+    font-size: 8px;
+
+    letter-spacing: 0.1em;
+}
+
+.scroll-arrow {
+    display: grid;
+
+    place-items: center;
+
+    width: 38px;
+    height: 38px;
+
+    border: 1px solid var(--ink);
+
+    border-radius: 50%;
+
+    font-size: 14px;
+
+    animation:
+        scrollBounce 2s infinite;
+}
+
+@keyframes scrollBounce {
+
+    0%,
+    100% {
+        transform:
+            translateY(0);
+    }
+
+    50% {
+        transform:
+            translateY(8px);
+    }
+}
+
+.hero-index {
+    justify-self: end;
+
+    display: flex;
+
+    gap: 7px;
+
+    font-family: "DM Mono", monospace;
+
+    font-size: 9px;
+
+    color: var(--muted);
+}
+
+
+/* =========================================================
+   HERO ART
+========================================================= */
+
+.hero-art {
+    position: absolute;
+
+    z-index: 2;
+
+    width: 540px;
+    height: 540px;
+
+    right: 3%;
+
+    top: 22%;
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   ORBITS
+========================================================= */
+
+.orbit {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    border: 1px solid
+        rgba(17, 17, 17, 0.18);
+
+    border-radius: 50%;
+
+    transform:
+        translate(-50%, -50%);
+}
+
+.orbit-a {
+    width: 100%;
+    height: 37%;
+
+    transform:
+        translate(-50%, -50%)
+        rotate(22deg);
+}
+
+.orbit-b {
+    width: 94%;
+    height: 31%;
+
+    transform:
+        translate(-50%, -50%)
+        rotate(-33deg);
+}
+
+.orbit-c {
+    width: 77%;
+    height: 77%;
+
+    border-color:
+        rgba(108, 67, 255, 0.3);
+
+    animation:
+        orbitSpin 16s linear infinite;
+}
+
+@keyframes orbitSpin {
+
+    from {
+        transform:
+            translate(-50%, -50%)
+            rotate(0deg);
+    }
+
+    to {
+        transform:
+            translate(-50%, -50%)
+            rotate(360deg);
+    }
+}
+
+
+/* =========================================================
+   HERO OBJECT
+========================================================= */
+
+.hero-object {
+    position: absolute;
+
+    width: 230px;
+    height: 230px;
+
+    left: 50%;
+    top: 50%;
+
+    transform:
+        translate(-50%, -50%)
+        rotateX(-12deg)
+        rotateY(-25deg)
+        rotateZ(10deg);
+
+    transform-style: preserve-3d;
+
+    animation:
+        objectFloat 6s ease-in-out infinite;
+
+    filter:
+        drop-shadow(
+            35px 35px 30px
+            rgba(0, 0, 0, 0.18)
+        );
+}
+
+@keyframes objectFloat {
+
+    0%,
+    100% {
+        transform:
+            translate(-50%, -50%)
+            rotateX(-12deg)
+            rotateY(-25deg)
+            rotateZ(10deg);
+    }
+
+    50% {
+        transform:
+            translate(-50%, -55%)
+            rotateX(-4deg)
+            rotateY(20deg)
+            rotateZ(14deg);
+    }
+}
+
+.object-face {
+    position: absolute;
+
+    inset: 0;
+
+    display: grid;
+
+    place-items: center;
+
+    border:
+        1px solid
+        rgba(17, 17, 17, 0.8);
+
+    backface-visibility: hidden;
+}
+
+.face-front {
+    background:
+        linear-gradient(
+            135deg,
+            #f7f5ef,
+            #c8c5bc
+        );
+
+    transform:
+        translateZ(115px);
+}
+
+.face-front span {
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 125px;
+
+    font-weight: 600;
+
+    letter-spacing: -0.1em;
+}
+
+.face-side {
+    background: var(--purple);
+
+    transform:
+        rotateY(90deg)
+        translateZ(115px);
+}
+
+.face-side span {
+    font-family: "DM Mono", monospace;
+
+    font-size: 35px;
+
+    color: var(--white);
+
+    transform: rotate(-90deg);
+}
+
+.face-top {
+    height: 230px;
+
+    background: var(--lime);
+
+    transform:
+        rotateX(90deg)
+        translateZ(115px);
+}
+
+
+/* =========================================================
+   HERO GLOW
+========================================================= */
+
+.object-glow {
+    position: absolute;
+
+    width: 230px;
+    height: 230px;
+
+    left: 50%;
+    top: 50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(108, 67, 255, 0.2),
+            transparent 65%
+        );
+
+    filter:
+        blur(40px);
+
+    z-index: -1;
+}
+
+
+/* =========================================================
+   FLOATING TEXT
+========================================================= */
+
+.floating-text {
+    position: absolute;
+
+    font-family: "DM Mono", monospace;
+
+    font-size: 8px;
+
+    line-height: 1.5;
+
+    letter-spacing: 0.08em;
+}
+
+.floating-one {
+    top: 11%;
+
+    left: 5%;
+
+    transform:
+        rotate(-12deg);
+}
+
+.floating-two {
+    right: 3%;
+
+    bottom: 10%;
+
+    transform:
+        rotate(12deg);
+
+    color: var(--purple);
+}
+
+.plus-mark {
+    position: absolute;
+
+    top: 8%;
+    right: 15%;
+
+    font-family: "DM Mono", monospace;
+
+    font-size: 22px;
+}
+
+
+/* =========================================================
+   08. INTRO
+========================================================= */
+
+.intro {
+    padding:
+        180px 0 200px;
+}
+
+.intro-content {
+    display: grid;
+
+    grid-template-columns:
+        1.35fr 0.65fr;
+
+    gap: 100px;
+
+    margin-top: 60px;
+}
+
+.intro h2 {
+    max-width: 900px;
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: clamp(
+        60px,
+        8vw,
+        120px
+    );
+
+    font-weight: 500;
+
+    line-height: 0.88;
+
+    letter-spacing: -0.09em;
+}
+
+.intro h2 span {
+    color: var(--purple);
+}
+
+.intro-side {
+    align-self: end;
+
+    max-width: 320px;
+}
+
+.intro-side p {
+    margin-bottom: 20px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+    line-height: 1.75;
+}
+
+.line-link {
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-top: 40px;
+
+    padding-bottom: 10px;
+
+    border-bottom:
+        1px solid var(--ink);
+
+    font-family: "DM Mono", monospace;
+
+    font-size: 9px;
+
+    letter-spacing: 0.1em;
+}
+
+
+/* =========================================================
+   09. WORK
+========================================================= */
+
+.work {
+    padding-bottom: 190px;
+}
+
+.work-header {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: end;
+
+    margin-bottom: 60px;
+}
+
+.work-header h2 {
+    margin-top: 35px;
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: clamp(
+        65px,
+        9vw,
+        130px
+    );
+
+    line-height: 0.78;
+
+    font-weight: 500;
+
+    letter-spacing: -0.09em;
+}
+
+.work-header h2 span {
+    color: var(--purple);
+}
+
+.work-count {
+    font-family: "DM Mono", monospace;
+
+    font-size: 9px;
+
+    color: var(--muted);
+}
+
+
+/* =========================================================
+   PROJECT VISUAL
+========================================================= */
+
+.project {
+    margin-bottom: 70px;
+}
+
+.project-visual {
+    position: relative;
+
+    overflow: hidden;
+
+    width: 100%;
+}
+
+.project-visual-one {
+    height: 720px;
+
+    background: var(--lime);
+}
+
+.project-number {
+    position: absolute;
+
+    top: 25px;
+    left: 25px;
+
+    z-index: 5;
+
+    font-family: "DM Mono", monospace;
+
+    font-size: 9px;
+}
+
+.project-big-word {
+    position: absolute;
+
+    left: 6%;
+
+    bottom: 8%;
+
+    z-index: 4;
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: clamp(
+        120px,
+        19vw,
+        280px
+    );
+
+    line-height: 0.7;
+
+    font-weight: 600;
+
+    letter-spacing: -0.11em;
+}
+
+
+/* =========================================================
+   PROJECT SPHERE
+========================================================= */
+
+.project-sphere {
+    position: absolute;
+
+    width: 390px;
+    height: 390px;
+
+    right: 15%;
+    top: 14%;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 30% 25%,
+            #ffffff,
+            #d8d5cd 22%,
+            #85817a 55%,
+            #222222 100%
+        );
+
+    box-shadow:
+        40px 40px 60px
+        rgba(0, 0, 0, 0.18);
+
+    animation:
+        sphereFloat 7s ease-in-out infinite;
+}
+
+@keyframes sphereFloat {
+
+    0%,
+    100% {
+        transform:
+            translateY(0);
+    }
+
+    50% {
+        transform:
+            translateY(-20px);
+    }
+}
+
+.project-ring {
+    position: absolute;
+
+    width: 600px;
+    height: 170px;
+
+    right: 5%;
+    top: 32%;
+
+    border:
+        1px solid
+        rgba(17, 17, 17, 0.5);
+
+    border-radius: 50%;
+
+    transform:
+        rotate(-18deg);
+}
+
+.project-corner {
+    position: absolute;
+
+    right: 25px;
+    bottom: 25px;
+
+    font-family: "DM Mono", monospace;
+
+    font-size: 8px;
+
+    line-height: 1.6;
+
+    text-align: right;
+}
+
+
+/* =========================================================
+   PROJECT INFO
+========================================================= */
+
+.project-info {
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    padding: 20px 0;
+
+    border-bottom:
+        1px solid var(--line);
+}
+
+.project-info h3 {
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 21px;
+
+    font-weight: 500;
+
+    letter-spacing: -0.04em;
+}
+
+.project-info p {
+    margin-top: 7px;
+
+    color: var(--muted);
+
+    font-family: "DM Mono", monospace;
+
+    font-size: 8px;
+
+    letter-spacing: 0.06em;
+}
+
+.project-info a {
+    font-family: "DM Mono", monospace;
+
+    font-size: 8px;
+
+    letter-spacing: 0.08em;
+
+    padding-top: 4px;
+}
+
+
+/* =========================================================
+   PROJECT GRID
+========================================================= */
+
+.project-grid {
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 25px;
+
+    margin-top: 25px;
+}
+
+.project-grid .project {
+    margin: 0;
+}
+
+.project-visual-two,
+.project-visual-three {
+    height: 570px;
+}
+
+
+/* =========================================================
+   PROJECT TWO
+========================================================= */
+
+.project-visual-two {
+    background: #d9d6ce;
+}
+
+.glass-cylinder {
+    position: absolute;
+
+    width: 190px;
+    height: 330px;
+
+    left: 50%;
+    top: 50%;
+
+    transform:
+        translate(-50%, -50%)
+        rotate(12deg);
+
+    border:
+        1px solid
+        rgba(17, 17, 17, 0.65);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.75),
+            rgba(108,67,255,.2)
+        );
+
+    box-shadow:
+        25px 35px 60px
+        rgba(0,0,0,.15);
+
+    backdrop-filter:
+        blur(8px);
+
+    transition:
+        transform 0.8s var(--ease);
+}
+
+.project:hover .glass-cylinder {
+    transform:
+        translate(-50%, -50%)
+        rotate(18deg)
+        scale(1.06);
+}
+
+.cylinder-text {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    transform:
+        translate(-50%, -50%)
+        rotate(90deg);
+
+    font-family: "DM Mono", monospace;
+
+    font-size: 10px;
+
+    letter-spacing: 0.3em;
+}
+
+.project-label {
+    position: absolute;
+
+    left: 25px;
+    bottom: 25px;
+
+    font-family: "DM Mono", monospace;
+
+    font-size: 8px;
+
+    line-height: 1.5;
+
+    letter-spacing: 0.1em;
+}
+
+
+/* =========================================================
+   PROJECT THREE
+========================================================= */
+
+.project-visual-three {
+    background: #171717;
+
+    color: var(--white);
+}
+
+.sun-object {
+    position: absolute;
+
+    width: 210px;
+    height: 210px;
+
+    top: 80px;
+    right: 70px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 30% 30%,
+            #ffffff,
+            #c7c4bb 60%,
+            #6c6962
+        );
+
+    box-shadow:
+        0 0 70px
+        rgba(255,255,255,.1);
+}
+
+.wave-object {
+    position: absolute;
+
+    width: 130%;
+
+    height: 280px;
+
+    left: -15%;
+
+    bottom: -100px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.8);
+
+    border-radius: 50%;
+
+    transform:
+        rotate(-12deg);
+}
+
+.light-label {
+    color: var(--white);
+}
+
+
+/* =========================================================
+   10. CAPABILITIES
+========================================================= */
+
+.capabilities {
+    padding:
+        150px 0 180px;
+
+    background: var(--ink);
+
+    color: var(--white);
+}
+
+.capabilities .section-number {
+    color: #666;
+}
+
+.capabilities-top {
+    display: flex;
+
+    justify-content: space-between;
+
+    font-family: "DM Mono", monospace;
+
+    font-size: 9px;
+
+    color: #777;
+}
+
+.capabilities-title {
+    padding:
+        100px 0 110px;
+}
+
+.capabilities-title h2 {
+    max-width: 1100px;
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: clamp(
+        65px,
+        9.5vw,
+        145px
+    );
+
+    font-weight: 500;
+
+    line-height: 0.78;
+
+    letter-spacing: -0.09em;
+}
+
+.capabilities-title h2 span {
+    color: var(--lime);
+}
+
+.capabilities-title h2 .outline {
+    color: transparent;
+
+    -webkit-text-stroke:
+        1.5px #ffffff;
+}
+
+
+/* =========================================================
+   CAPABILITY ROW
+========================================================= */
+
+.capability {
+    display: grid;
+
+    grid-template-columns:
+        70px 1fr 1fr 50px;
+
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 28px 0;
+
+    border-top:
+        1px solid #333;
+
+    transition:
+        padding 0.5s var(--ease);
+}
+
+.capability:last-child {
+    border-bottom:
+        1px solid #333;
+}
+
+.capability:hover {
+    padding-left: 18px;
+
+    padding-right: 18px;
+
+    background:
+        rgba(255,255,255,.025);
+}
+
+.cap-number {
+    font-family: "DM Mono", monospace;
+
+    font-size: 9px;
+
+    color: #666;
+}
+
+.capability h3 {
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: clamp(
+        35px,
+        5vw,
+        70px
+    );
+
+    font-weight: 500;
+
+    line-height: 0.9;
+
+    letter-spacing: -0.07em;
+}
+
+.capability p {
+    color: #777;
+
+    font-family: "DM Mono", monospace;
+
+    font-size: 9px;
+
+    line-height: 1.6;
+}
+
+.cap-arrow {
+    justify-self: end;
+
+    font-size: 20px;
+
+    color: var(--lime);
+}
+
+
+/* =========================================================
+   11. STATEMENT
+========================================================= */
+
+.statement {
+    padding:
+        200px 0;
+}
+
+.statement-small {
+    font-family: "DM Mono", monospace;
+
+    font-size: 9px;
+
+    color: var(--muted);
+
+    letter-spacing: 0.1em;
+}
+
+.statement h2 {
+    margin-top: 55px;
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: clamp(
+        100px,
+        18vw,
+        270px
+    );
+
+    font-weight: 500;
+
+    line-height: 0.7;
+
+    letter-spacing: -0.11em;
+}
+
+.statement h2 span {
+    color: var(--purple);
+}
+
+.statement-bottom {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: end;
+
+    margin-top: 90px;
+
+    padding-top: 15px;
+
+    border-top:
+        1px solid var(--line);
+
+    font-family: "DM Mono", monospace;
+
+    font-size: 9px;
+
+    color: var(--muted);
+}
+
+
+/* =========================================================
+   12. CONTACT
+========================================================= */
+
+.contact {
+    padding:
+        100px 0 180px;
+}
+
+.contact-grid {
+    display: grid;
+
+    grid-template-columns:
+        0.3fr 1fr;
+
+    gap: 80px;
+}
+
+.contact-label p {
+    max-width: 120px;
+
+    margin-top: 30px;
+
+    font-family: "DM Mono", monospace;
+
+    font-size: 9px;
+
+    line-height: 1.7;
+
+    color: var(--muted);
+}
+
+.contact-main h2 {
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: clamp(
+        65px,
+        9vw,
+        140px
+    );
+
+    font-weight: 500;
+
+    line-height: 0.79;
+
+    letter-spacing: -0.1em;
+}
+
+.contact-main h2 span {
+    color: var(--purple);
+}
+
+.contact-main h2 .dot {
+    color: var(--lime);
+}
+
+.email-link {
+    display: flex;
+
+    justify-content: space-between;
+
+    max-width: 470px;
+
+    margin-top: 80px;
+
+    padding-bottom: 12px;
+
+    border-bottom:
+        1px solid var(--ink);
+
+    font-family: "DM Mono", monospace;
+
+    font-size: 10px;
+
+    letter-spacing: 0.08em;
+}
+
+
+/* =========================================================
+   13. FOOTER
+========================================================= */
+
+.footer {
+    padding:
+        35px 0 30px;
+
+    border-top:
+        1px solid var(--line);
+}
+
+.footer-top {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+}
+
+.footer-links {
+    display: flex;
+
+    gap: 28px;
+
+    font-family: "DM Mono", monospace;
+
+    font-size: 8px;
+
+    color: var(--muted);
+
+    letter-spacing: 0.08em;
+}
+
+.back-top {
+    font-family: "DM Mono", monospace;
+
+    font-size: 8px;
+
+    letter-spacing: 0.08em;
+}
+
+.footer-bottom {
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-top: 70px;
+
+    padding-top: 15px;
+
+    border-top:
+        1px solid var(--line);
+
+    font-family: "DM Mono", monospace;
+
+    font-size: 8px;
+
+    color: var(--muted);
+
+    letter-spacing: 0.08em;
+}
+
+
+/* =========================================================
+   14. REVEAL ANIMATION
+========================================================= */
+
+.reveal {
+    opacity: 0;
+
+    transform:
+        translateY(60px);
+
+    transition:
+        opacity 1s ease,
+        transform 1s var(--ease);
+}
+
+.reveal.visible {
+    opacity: 1;
+
+    transform:
+        translateY(0);
+}
+
+
+/* =========================================================
+   15. RESPONSIVE — 1100px
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    .hero-art {
+        width: 450px;
+        height: 450px;
+
+        right: -4%;
+    }
+
+    .hero-object {
+        width: 190px;
+        height: 190px;
+    }
+
+    .face-front {
+        transform:
+            translateZ(95px);
+    }
+
+    .face-side {
+        transform:
+            rotateY(90deg)
+            translateZ(95px);
+    }
+
+    .face-top {
+        height: 190px;
+
+        transform:
+            rotateX(90deg)
+            translateZ(95px);
+    }
+
+    .face-front span {
+        font-size: 100px;
+    }
+
+    .intro-content {
+        gap: 60px;
+    }
+
+}
+
+
+/* =========================================================
+   16. RESPONSIVE — 800px
+========================================================= */
+
+@media (max-width: 800px) {
+
+    body {
+        cursor: auto;
+    }
+
+    .cursor-dot,
+    .cursor-ring {
+        display: none;
+    }
+
+    .section-container,
+    .header-inner,
+    .hero-inner {
+        width:
+            calc(100% - 36px);
+    }
+
+
+    /* HEADER */
+
+    .header-status {
+        display: none;
+    }
+
+    .header-inner {
+        height: 75px;
+    }
+
+
+    /* HERO */
+
+    .hero {
+        padding-top: 120px;
+
+        min-height: 900px;
+    }
+
+    .hero-inner {
+        min-height: 780px;
+    }
+
+    .hero-title {
+        margin-top: 60px;
+    }
+
+    .title-main {
+        font-size:
+            clamp(68px, 15vw, 120px);
+    }
+
+    .title-offset {
+        margin-left: 4vw;
+    }
+
+    .hero-art {
+        width: 400px;
+        height: 400px;
+
+        right: -20%;
+
+        top: 37%;
+
+        opacity: 0.9;
+    }
+
+    .hero-bottom {
+        bottom: 0;
+
+        grid-template-columns:
+            1fr auto;
+    }
+
+    .scroll-indicator {
+        display: none;
+    }
+
+
+    /* INTRO */
+
+    .intro {
+        padding:
+            120px 0 140px;
+    }
+
+    .intro-content {
+        grid-template-columns: 1fr;
+
+        gap: 55px;
+    }
+
+    .intro h2 {
+        font-size:
+            clamp(54px, 12vw, 90px);
+    }
+
+
+    /* WORK */
+
+    .work {
+        padding-bottom: 130px;
+    }
+
+    .work-header {
+        align-items: start;
+
+        flex-direction: column;
+
+        gap: 30px;
+    }
+
+    .work-header h2 {
+        font-size:
+            clamp(58px, 13vw, 100px);
+    }
+
+    .project-visual-one {
+        height: 520px;
+    }
+
+    .project-sphere {
+        width: 270px;
+        height: 270px;
+
+        right: 8%;
+    }
+
+    .project-ring {
+        width: 400px;
+    }
+
+    .project-big-word {
+        font-size:
+            clamp(80px, 17vw, 150px);
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+
+        gap: 65px;
+    }
+
+    .project-visual-two,
+    .project-visual-three {
+        height: 500px;
+    }
+
+
+    /* CAPABILITIES */
+
+    .capabilities {
+        padding:
+            110px 0 120px;
+    }
+
+    .capabilities-title {
+        padding:
+            80px 0;
+    }
+
+    .capability {
+        grid-template-columns:
+            40px 1fr 30px;
+    }
+
+    .capability p {
+        grid-column: 2;
+    }
+
+    .cap-arrow {
+        grid-column: 3;
+        grid-row: 1 / 3;
+    }
+
+
+    /* STATEMENT */
+
+    .statement {
+        padding:
+            130px 0;
+    }
+
+    .statement h2 {
+        font-size:
+            clamp(80px, 18vw, 150px);
+    }
+
+
+    /* CONTACT */
+
+    .contact {
+        padding:
+            80px 0 130px;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+
+        gap: 60px;
+    }
+
+    .contact-label p {
+        max-width: none;
+    }
+
+
+    /* FOOTER */
+
+    .footer-top {
+        align-items: flex-start;
+
+        flex-direction: column;
+
+        gap: 30px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+
+        gap: 15px;
+    }
+
+}
+
+
+/* =========================================================
+   17. MOBILE — 520px
+========================================================= */
+
+@media (max-width: 520px) {
+
+    .section-container,
+    .header-inner,
+    .hero-inner {
+        width:
+            calc(100% - 28px);
+    }
+
+
+    /* MENU */
+
+    .fullscreen-menu {
+        padding:
+            100px 25px 25px;
+    }
+
+    .menu-links {
+        gap: 12px;
+    }
+
+    .menu-links a {
+        font-size: 54px;
+    }
+
+
+    /* HERO */
+
+    .hero {
+        padding:
+            110px 0 45px;
+
+        min-height: 790px;
+    }
+
+    .hero-inner {
+        min-height: 690px;
+    }
+
+    .hero-meta {
+        font-size: 7px;
+    }
+
+    .hero-title {
+        margin-top: 55px;
+    }
+
+    .title-line {
+        gap: 10px;
+    }
+
+    .title-main {
+        font-size:
+            clamp(55px, 17vw, 86px);
+    }
+
+    .title-small {
+        font-size: 7px;
+    }
+
+    .title-dot {
+        font-size:
+            clamp(70px, 18vw, 100px);
+    }
+
+    .hero-art {
+        width: 300px;
+        height: 300px;
+
+        top: 42%;
+
+        right: -22%;
+    }
+
+    .hero-object {
+        width: 125px;
+        height: 125px;
+    }
+
+    .face-front {
+        transform:
+            translateZ(62px);
+    }
+
+    .face-side {
+        transform:
+            rotateY(90deg)
+            translateZ(62px);
+    }
+
+    .face-top {
+        height: 125px;
+
+        transform:
+            rotateX(90deg)
+            translateZ(62px);
+    }
+
+    .face-front span {
+        font-size: 70px;
+    }
+
+    .hero-bottom {
+        grid-template-columns:
+            1fr auto;
+    }
+
+    .hero-description {
+        max-width: 190px;
+    }
+
+    .hero-description p {
+        font-size: 9px;
+    }
+
+    .hero-index {
+        font-size: 7px;
+    }
+
+    .floating-text {
+        display: none;
+    }
+
+
+    /* INTRO */
+
+    .intro {
+        padding:
+            100px 0 120px;
+    }
+
+    .intro h2 {
+        font-size:
+            clamp(48px, 14vw, 70px);
+    }
+
+    .intro-side {
+        max-width: 100%;
+    }
+
+
+    /* WORK */
+
+    .work-header h2 {
+        font-size:
+            clamp(52px, 15vw, 78px);
+    }
+
+    .project-visual-one {
+        height: 410px;
+    }
+
+    .project-sphere {
+        width: 200px;
+        height: 200px;
+
+        top: 18%;
+
+        right: 7%;
+    }
+
+    .project-ring {
+        width: 300px;
+
+        top: 32%;
+    }
+
+    .project-big-word {
+        left: 5%;
+
+        bottom: 10%;
+
+        font-size:
+            clamp(70px, 18vw, 100px);
+    }
+
+    .project-visual-two,
+    .project-visual-three {
+        height: 400px;
+    }
+
+    .glass-cylinder {
+        width: 135px;
+        height: 240px;
+    }
+
+    .sun-object {
+        width: 145px;
+        height: 145px;
+
+        top: 55px;
+        right: 35px;
+    }
+
+
+    /* CAPABILITIES */
+
+    .capabilities-title h2 {
+        font-size:
+            clamp(52px, 15vw, 80px);
+    }
+
+    .capability {
+        grid-template-columns:
+            30px 1fr 25px;
+
+        gap: 10px;
+    }
+
+    .capability h3 {
+        font-size:
+            clamp(31px, 10vw, 48px);
+    }
+
+    .capability p {
+        font-size: 8px;
+    }
+
+
+    /* STATEMENT */
+
+    .statement {
+        padding:
+            100px 0;
+    }
+
+    .statement h2 {
+        font-size:
+            clamp(75px, 20vw, 110px);
+    }
+
+
+    /* CONTACT */
+
+    .contact-main h2 {
+        font-size:
+            clamp(55px, 14vw, 80px);
+    }
+
+    .email-link {
+        margin-top: 55px;
+
+        font-size: 8px;
+    }
+
+
+    /* FOOTER */
+
+    .footer-links {
+        flex-wrap: wrap;
+
+        gap: 15px;
+    }
+
+}
+
+
+/* =========================================================
+   18. REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+
+        animation-duration:
+            0.01ms !important;
+
+        animation-iteration-count:
+            1 !important;
+
+        transition-duration:
+            0.01ms !important;
+    }
+
+}
+
+/* =========================================================
+   CURSOR — FULLSCREEN MENU FIX
+========================================================= */
+
+body.menu-open .cursor-dot {
+    background: #ffffff;
+}
+
+body.menu-open .cursor-ring {
+    border-color: #ffffff;
+}
+
+body.menu-open .cursor-ring.hover {
+    background: #d8ff00;
+    border-color: #d8ff00;
+}
+
+/* Keep cursor above fullscreen menu */
+.cursor-dot {
+    z-index: 10001;
+}
+
+.cursor-ring {
+    z-index: 10000;
+}
